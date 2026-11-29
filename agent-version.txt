@@ -1505,5 +1505,20 @@
 #                        asset. Rebuild payload: the Snort rules re-pin to
 #                        950899a8 (Talos republish 2026-11-25) and the
 #                        rolling OpenWrt 25.12.6 feed.
-2026.11.4-dev.238
-sha256  621dbc0acc7ec9b212c844524a848f458fbf07ef59e991c70cb27c9bb936be60  rasputin-agent-2026.11.4-dev.238-linux-amd64.tar.gz
+#   2026.11.4-dev.239 (2026-11-29): dev pin for the #949 batch, the dev chain
+#                        cut from rasputin-control-plane main f8068689
+#                        (release run 46302045851), after CP PRs #609 to
+#                        #619. Agent change against 2026.11.4-dev.238
+#                        (dd5121dd..f8068689, agent/ and proto/): the node
+#                        proxy probes a custom app's declared-HTTPS upstream
+#                        and reports plain HTTP in AppLeafAck.UpstreamDetail
+#                        (8b26c3f2, geekdojo-brain#1153). The proxy runs only
+#                        where apps are accepted (compute), so nothing changes
+#                        on Node N: no functional agent change here. sha256
+#                        taken verbatim from the release's
+#                        rasputin-agent-2026.11.4-dev.239-linux-amd64.tar.gz.hash
+#                        asset. Rebuild payload: the rolling OpenWrt 25.12.6
+#                        feed; the Snort rules pin 950899a8 is unchanged
+#                        (upstream Last-Modified still 2026-11-25).
+2026.11.4-dev.239
+sha256  323b4b1fcc0de1f5735db7a56640ebce80190cabd505e0ef7e73082381b65807  rasputin-agent-2026.11.4-dev.239-linux-amd64.tar.gz
