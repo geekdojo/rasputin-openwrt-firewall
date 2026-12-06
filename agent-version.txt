@@ -1543,5 +1543,17 @@
 #                        rasputin-agent-2026.11.4-dev.241-linux-amd64.tar.gz.hash
 #                        asset. Rebuild payload: the rolling OpenWrt 25.12.6
 #                        feed; the Snort rules pin 950899a8 is unchanged.
-2026.11.4-dev.241
-sha256  83f78b4991a1e30b4452bae6d08fe20e4dfe6f684a4d61882c9dffb100e847ff  rasputin-agent-2026.11.4-dev.241-linux-amd64.tar.gz
+#   2026.11.4-dev.242 (2026-12-05): dev pin for the dev chain cut from
+#                        rasputin-control-plane main b9491616 (release run
+#                        47587115382), after CP PRs #631 and #632.
+#                        Agent change against 2026.11.4-dev.241
+#                        (f3cdcd58..b9491616, agent/ and proto/): none; those
+#                        PRs touch the api's accounts code and the UI's
+#                        npm dependencies. No functional agent change on
+#                        Node N. sha256 taken verbatim from the release's
+#                        rasputin-agent-2026.11.4-dev.242-linux-amd64.tar.gz.hash
+#                        asset. Rebuild payload: the rolling OpenWrt 25.12.6
+#                        feed, and the Snort rules re-pinned 950899a8 ->
+#                        08b11a25 (Talos republish 2026-12-03).
+2026.11.4-dev.242
+sha256  7132b5d8eff7cccd31bb0b107bd16679afbed6b24e1804af3bc970b2688cb626  rasputin-agent-2026.11.4-dev.242-linux-amd64.tar.gz
