@@ -1563,8 +1563,13 @@
 #                        (b9491616..1dac25e5, agent/ and proto/): #634 makes
 #                        the OpenWrt A/B update backend check the bundle
 #                        store's free space before it downloads the .sig or
-#                        the rootfs artifact (geekdojo/geekdojo-brain#1008),
-#                        and the backup stager check it too; #624 bumps
+#                        the rootfs artifact (geekdojo/geekdojo-brain#1008):
+#                        it needs the update's size plus a 256 MiB reserve
+#                        free, and refuses the download when the size is
+#                        unstated or free space cannot be read (the api
+#                        always states the size). The backup stager's own
+#                        free-space check only moves to the shared reading,
+#                        with the same behaviour. #624 bumps
 #                        klauspost/compress 1.20.4 -> 1.20.5 (indirect). The
 #                        rest of #634 (the sign-in copy and commit gate) runs
 #                        on control planes only. sha256 taken verbatim from
