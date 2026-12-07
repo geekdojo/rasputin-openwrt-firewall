@@ -1589,5 +1589,17 @@
 #                        rasputin-agent-2026.11.4-dev.244-linux-amd64.tar.gz.hash
 #                        asset. Rebuild payload: the rolling OpenWrt 25.12.6
 #                        feed; the Snort rules pin 08b11a25 is unchanged.
-2026.11.4-dev.244
-sha256  3d0806fb7ef4f3873a3cfba56e5f48ef7a552f0b52857e0b962f9a29688b68bb  rasputin-agent-2026.11.4-dev.244-linux-amd64.tar.gz
+#   2026.11.4-dev.245 (2026-12-07): dev pin for the dev chain cut from
+#                        rasputin-control-plane main 0edfa2fb (release run
+#                        47774997631), after CP PR #642
+#                        (geekdojo/geekdojo-brain#1173). Agent change against
+#                        2026.11.4-dev.244 (2ee430d0..0edfa2fb, agent/ and
+#                        proto/): none; #642 tunes the secrets store's cert
+#                        mount on control planes only. The pin moves because
+#                        every dev chain bakes its own agent. sha256 taken
+#                        verbatim from the release's
+#                        rasputin-agent-2026.11.4-dev.245-linux-amd64.tar.gz.hash
+#                        asset. Rebuild payload: the rolling OpenWrt 25.12.6
+#                        feed; the Snort rules pin 08b11a25 is unchanged.
+2026.11.4-dev.245
+sha256  6d34eb706c40162bd52e264fa989dc6785ef0a99c0ffbe1fd30b1d3b15c2217c  rasputin-agent-2026.11.4-dev.245-linux-amd64.tar.gz
