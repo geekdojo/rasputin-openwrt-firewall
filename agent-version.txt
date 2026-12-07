@@ -1555,5 +1555,27 @@
 #                        asset. Rebuild payload: the rolling OpenWrt 25.12.6
 #                        feed, and the Snort rules re-pinned 950899a8 ->
 #                        08b11a25 (Talos republish 2026-12-03).
-2026.11.4-dev.242
-sha256  7132b5d8eff7cccd31bb0b107bd16679afbed6b24e1804af3bc970b2688cb626  rasputin-agent-2026.11.4-dev.242-linux-amd64.tar.gz
+#   2026.11.4-dev.243 (2026-12-07): dev pin for the dev chain cut from
+#                        rasputin-control-plane main 1dac25e5 (release run
+#                        47740353773), after CP PRs #624 and #633-#640
+#                        (geekdojo/geekdojo-brain#950, Identity step 5).
+#                        Agent change against 2026.11.4-dev.242
+#                        (b9491616..1dac25e5, agent/ and proto/): #634 makes
+#                        the OpenWrt A/B update backend check the bundle
+#                        store's free space before it downloads the .sig or
+#                        the rootfs artifact (geekdojo/geekdojo-brain#1008):
+#                        it needs the update's size plus a 256 MiB reserve
+#                        free, and refuses the download when the size is
+#                        unstated or free space cannot be read (the api
+#                        always states the size). The backup stager's own
+#                        free-space check only moves to the shared reading,
+#                        with the same behaviour. #624 bumps
+#                        klauspost/compress 1.20.4 -> 1.20.5 (indirect). The
+#                        rest of #634 (the sign-in copy and commit gate) runs
+#                        on control planes only. sha256 taken verbatim from
+#                        the release's
+#                        rasputin-agent-2026.11.4-dev.243-linux-amd64.tar.gz.hash
+#                        asset. Rebuild payload: the rolling OpenWrt 25.12.6
+#                        feed; the Snort rules pin 08b11a25 is unchanged.
+2026.11.4-dev.243
+sha256  067d04694bca07a6e049df554a75fcb447b3e49845bf1e6b89708486f3f45504  rasputin-agent-2026.11.4-dev.243-linux-amd64.tar.gz
