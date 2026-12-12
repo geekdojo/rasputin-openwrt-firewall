@@ -1615,6 +1615,9 @@
 #                        from the release's
 #                        rasputin-agent-2026.11.4-dev.246-linux-amd64.tar.gz.hash
 #                        asset. Rebuild payload: the rolling OpenWrt 25.12.6
-#                        feed; the Snort rules pin 08b11a25 is unchanged.
+#                        feed and the Snort rules re-pinned 08b11a25 ->
+#                        3e208f1d (a Talos republish; the chain's first
+#                        firewall build, run 48954407623, failed the
+#                        freshness gate on the old pin).
 2026.11.4-dev.246
 sha256  59f7a77f58c8dddde811800c3d199ef5279f94e0be5581dadb221158942f77a7  rasputin-agent-2026.11.4-dev.246-linux-amd64.tar.gz
