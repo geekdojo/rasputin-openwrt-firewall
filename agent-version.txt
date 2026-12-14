@@ -1619,5 +1619,17 @@
 #                        3e208f1d (a Talos republish; the chain's first
 #                        firewall build, run 48954407623, failed the
 #                        freshness gate on the old pin).
-2026.11.4-dev.246
-sha256  59f7a77f58c8dddde811800c3d199ef5279f94e0be5581dadb221158942f77a7  rasputin-agent-2026.11.4-dev.246-linux-amd64.tar.gz
+#   2026.11.4-dev.247 (2026-12-14): dev pin for the dev chain cut from
+#                        rasputin-control-plane main 58d99652 (release run
+#                        49190294081), carrying CP PRs #648-#660 for
+#                        Identity step 6 (geekdojo/geekdojo-brain#951).
+#                        Agent change against 2026.11.4-dev.246
+#                        (13548e81..58d99652, agent/ and proto/): none; the
+#                        batch is api and ui only. The pin moves because
+#                        every dev chain bakes its own agent. sha256 taken
+#                        verbatim from the release's
+#                        rasputin-agent-2026.11.4-dev.247-linux-amd64.tar.gz.hash
+#                        asset. Rebuild payload: the rolling OpenWrt 25.12.6
+#                        feed; the Snort rules pin 3e208f1d is unchanged.
+2026.11.4-dev.247
+sha256  cd0b59068c539b43863a773a1b87ab5adec92b4d589d262af36dca24dbe0deb9  rasputin-agent-2026.11.4-dev.247-linux-amd64.tar.gz
