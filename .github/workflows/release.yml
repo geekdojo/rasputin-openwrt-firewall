@@ -181,6 +181,13 @@ jobs:
       - name: Agent pin tests
         timeout-minutes: 5
         run: ./scripts/test-agent-pin.sh
+      # The ImageBuilder ABI-suffix backport (openwrt/openwrt 2781973f): a
+      # package with two apk tags must get its ABI version alone as the
+      # suffix, an already-fixed Makefile is left alone, and an unknown
+      # GetABISuffix fails closed. No network.
+      - name: ImageBuilder ABI patch tests
+        timeout-minutes: 5
+        run: ./scripts/test-patch-imagebuilder-abi.sh
       # The tailscale-init and dhcp-auto behaviour tests ci.yml runs on every
       # PR, run again here. Both cover a decision the image makes once, at boot,
       # on hardware: what tailscaled trusts (geekdojo/geekdojo-brain#542) and
