@@ -25,7 +25,7 @@
 ##   scripts/test-snort-rules-pin.sh, scripts/test-release-tag-guard.sh,
 ##   scripts/test-release-target-guard.sh, scripts/test-trust-clean.sh,
 ##   scripts/test-trust-clean-overlay.sh (as root, against a real overlayfs),
-##   and scripts/test-agent-pin.sh.
+##   scripts/test-agent-pin.sh and scripts/test-patch-imagebuilder-abi.sh.
 ##   And the slot-kernel boot gates (geekdojo/geekdojo-brain#893):
 ##   scripts/test-kernel-match.sh, scripts/test-kernel-id.sh,
 ##   scripts/test-check-boot-layout.sh and scripts/test-fetch-legacy-boot.sh.
@@ -140,6 +140,13 @@ jobs:
       - name: Agent pin tests
         timeout-minutes: 5
         run: ./scripts/test-agent-pin.sh
+      # The ImageBuilder ABI-suffix backport (openwrt/openwrt 2781973f): a
+      # package with two apk tags must get its ABI version alone as the
+      # suffix, an already-fixed Makefile is left alone, and an unknown
+      # GetABISuffix fails closed. No network.
+      - name: ImageBuilder ABI patch tests
+        timeout-minutes: 5
+        run: ./scripts/test-patch-imagebuilder-abi.sh
       # rasputin-tailscale gives tailscaled SSL_CERT_FILE and, on the way,
       # rewrites the box's global CA bundle to drop the Mesh CA an older agent
       # appended (geekdojo/geekdojo-brain#542). That bundle is what every TLS

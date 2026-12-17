@@ -66,6 +66,8 @@ README.md
 packages.txt
 agent-version.txt
 scripts/init-imagebuilder.sh
+scripts/patch-imagebuilder-abi.sh
+scripts/test-patch-imagebuilder-abi.sh
 scripts/fetch-snort-rules.sh
 scripts/rasputin-snort-rules-freshness.sh
 scripts/rasputin-snort-rules-check.sh

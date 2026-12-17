@@ -132,4 +132,13 @@ grep -q "^CONFIG_TARGET_ROOTFS_PARTSIZE=${TARGET_PARTSIZE}$" imagebuilder/.confi
 }
 echo "  rootfs partition size set to ${TARGET_PARTSIZE} MB"
 
+# Backport OpenWrt's fix for the ImageBuilder's ABI-suffix parse
+# (openwrt/openwrt 2781973f, not yet in a tagged 25.12 release). Without it,
+# any package carrying a second apk tag (the 25.12 feeds gained
+# openwrt:section tags on 2026-12-16) breaks `make image` with
+# "openwrt:section (no such package)". The why is in the script. Idempotent,
+# runs on both the cache-hit and cold paths, and a no-op once the pinned
+# release carries the fix.
+./scripts/patch-imagebuilder-abi.sh imagebuilder/Makefile
+
 echo "ImageBuilder ready at $(pwd)/imagebuilder (OpenWrt ${OPENWRT_VERSION}, target ${TARGET})"
