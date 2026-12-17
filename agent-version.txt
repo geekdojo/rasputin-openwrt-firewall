@@ -1631,5 +1631,24 @@
 #                        rasputin-agent-2026.11.4-dev.247-linux-amd64.tar.gz.hash
 #                        asset. Rebuild payload: the rolling OpenWrt 25.12.6
 #                        feed; the Snort rules pin 3e208f1d is unchanged.
-2026.11.4-dev.247
-sha256  cd0b59068c539b43863a773a1b87ab5adec92b4d589d262af36dca24dbe0deb9  rasputin-agent-2026.11.4-dev.247-linux-amd64.tar.gz
+#   2026.11.4-dev.248 (2026-12-17): dev pin for the dev chain cut from
+#                        rasputin-control-plane main 1bea909f (release run
+#                        49994783289) to validate geekdojo-brain#1020, after
+#                        CP PR #664 (the #1020 drawer fix), #665 and
+#                        Dependabot PRs #662 and #666. Agent change against
+#                        2026.11.4-dev.247 (58d99652..1bea909f, agent/ and
+#                        proto/): test files only (#665 moves the proxy race
+#                        and break-glass tests off the runner's shared :443);
+#                        no shipped agent code changes. The pin moves because
+#                        every dev chain bakes its own agent. sha256 taken
+#                        verbatim from the release's
+#                        rasputin-agent-2026.11.4-dev.248-linux-amd64.tar.gz.hash
+#                        asset. Rebuild payload: the rolling OpenWrt 25.12.6
+#                        feed (canary #162's package deltas, among them
+#                        busybox r8, dnsmasq-full 2.93-r4, libmbedtls21
+#                        3.6.8, libpcap1 1.10.7, liblzma 5.8.5, zlib 1.3.2,
+#                        tailscale 1.106.4 and LuCI 26.345) and the Snort
+#                        rules re-pinned 3e208f1d -> 43b981fe (a Talos
+#                        republish, canary #162).
+2026.11.4-dev.248
+sha256  2ad964b3d0fd4c133c95339a34ac3679224870c2bdad79c4c0f0a700258d226e  rasputin-agent-2026.11.4-dev.248-linux-amd64.tar.gz
