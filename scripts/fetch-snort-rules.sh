@@ -321,7 +321,15 @@ TARBALL_NAME="snort3-community-rules.tar.gz"
 # f4adc6c4... (mirror, 2026-12-11) were never pinned. Re-pinned for the
 # 13548e81 dev chain after its firewall build, run 48954407623, failed the
 # freshness gate.
-PINNED_SHA="3e208f1d0f7c9ad5203c4b50cd04c3dc6d42beda03b304dc3c4adb90ce939f62"
+# -> 43b981fe2eb4... (2026-12-14, 4045 active rules; a Talos republish). It
+# went live on snort.org at 2026-12-14 20:37 UTC (the S3 object's
+# Last-Modified). The mirror's rasputin-refresh.yml run 49458280982 verified
+# it (two downloads, five-member layout, 4045 active rules, snort-mgr -v
+# check under Snort 3.13.2.0 in firewall 2026.11.3) and published
+# sha256-43b981fe2eb4.... Canary #162 (2026-12-15) reported the drift.
+# Re-pinned in the agent-pin PR for the 2026.11.4 dev chain that validates
+# geekdojo-brain#1020, so its firewall build passes the freshness gate.
+PINNED_SHA="43b981fe2eb4c5e79f9b16f5b6ee42a53e34b8bc745c13df5066a7028f223b9b"
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 STAGE_DIR="$REPO_ROOT/files/etc/snort"
