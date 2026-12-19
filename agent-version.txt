@@ -1650,5 +1650,17 @@
 #                        tailscale 1.106.4 and LuCI 26.345) and the Snort
 #                        rules re-pinned 3e208f1d -> 43b981fe (a Talos
 #                        republish, canary #162).
-2026.11.4-dev.248
-sha256  2ad964b3d0fd4c133c95339a34ac3679224870c2bdad79c4c0f0a700258d226e  rasputin-agent-2026.11.4-dev.248-linux-amd64.tar.gz
+#   2026.11.4-dev.249 (2026-12-19): dev pin for the dev chain cut from
+#                        rasputin-control-plane main e9717ff1 (release run
+#                        50521994337) to carry geekdojo-brain#1021's
+#                        follow-up, CP PR #667. Agent change against
+#                        2026.11.4-dev.248 (1bea909f..e9717ff1, agent/ and
+#                        proto/): none; #667 is api and ui only. The pin
+#                        moves because every dev chain bakes its own agent.
+#                        sha256 taken verbatim from the release's
+#                        rasputin-agent-2026.11.4-dev.249-linux-amd64.tar.gz.hash
+#                        asset. Rebuild payload: the rolling OpenWrt 25.12.6
+#                        feed and the Snort rules re-pinned 43b981fe ->
+#                        f53b67ff (a Talos republish).
+2026.11.4-dev.249
+sha256  c1f302f251a6050f3a4b000716db1ec3d8ab0eda21afa393b2107f193d5f9c5d  rasputin-agent-2026.11.4-dev.249-linux-amd64.tar.gz
