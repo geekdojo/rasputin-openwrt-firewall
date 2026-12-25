@@ -154,7 +154,7 @@ gunzip -k imagebuilder/bin/targets/x86/64/openwrt-*-rasputin-*-combined-efi.img.
 ## Provisioning a flashed node
 
 **Fresh flash (no credentials on the box yet):** after writing the image,
-the disk's first partition is a small FAT volume labeled `RASPUTIN-FW` —
+the disk's second partition is a small FAT volume labeled `RASPUTIN-FW` —
 mount it on your laptop and drop the enrollment file (`seed.env` or
 `rasputin-seed.env`) at its root, then boot. First boot stages it to
 `/etc/rasputin/seed.env` and applies it. This is the only way onto a fresh
@@ -203,12 +203,12 @@ it, logs a warning and blanks it. The full contract is
 in rasputin-control-plane.
 
 On first boot the uci-defaults one-shots harden SSH to key-only, stage the
-ESP seed (if present), assign WAN/LAN ports (eth1 = WAN, eth0 = LAN on the
-reference hardware), enable nftables flow offload, start the agent, and
-sync the seed into UCI. Re-run `/usr/lib/rasputin/apply-seed` any time the
-seed changes. With no seed yet (no node id, NATS URL or join token)
-`apply-seed` writes nothing and the agent does not start; it never runs
-without a node id. Enrollment is
+seed from the `RASPUTIN-FW` FAT partition (if present), assign WAN/LAN ports
+(eth1 = WAN, eth0 = LAN on the reference hardware), enable nftables flow
+offload, start the agent, and sync the seed into UCI. Re-run
+`/usr/lib/rasputin/apply-seed` any time the seed changes. With no seed yet
+(no node id, NATS URL or join token) `apply-seed` writes nothing and the
+agent does not start; it never runs without a node id. Enrollment is
 normally driven from the control plane's Add-node flow.
 
 ## Releases
