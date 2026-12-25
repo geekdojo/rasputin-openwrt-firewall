@@ -12,16 +12,16 @@
 set -euo pipefail
 
 # Pinned OpenWrt release. 25.12 line (released Dec 2025, multiple stable
-# point releases; 25.12.6 current as of 2026-10-27). We migrated off the
+# point releases; 25.12.7 current as of 2026-12-24). We migrated off the
 # 24.10 line in 2026-06 — 24.10 EOLs ~Sep 2026 and design-partner units
 # would have shipped already by then. 25.12 brings the apk packaging
 # migration (vs opkg/ipk in 24.10), which is forward-relevant when we
 # wire the custom signed agent feed; for now the image overlay delivers
 # the agent so the package format is transparent to us.
 #
-# Bump the point release here when 25.12.7+ ships; the canary workflow
+# Bump the point release here when 25.12.8+ ships; the canary workflow
 # will flag the divergence so it's not silent.
-OPENWRT_VERSION="${OPENWRT_VERSION:-25.12.6}"
+OPENWRT_VERSION="${OPENWRT_VERSION:-25.12.7}"
 TARGET="x86/64"
 TARGET_DIR="$(echo "$TARGET" | tr / -)"   # x86-64
 # OpenWrt switched ImageBuilder distribution from .tar.xz → .tar.zst in 24.10
@@ -133,12 +133,11 @@ grep -q "^CONFIG_TARGET_ROOTFS_PARTSIZE=${TARGET_PARTSIZE}$" imagebuilder/.confi
 echo "  rootfs partition size set to ${TARGET_PARTSIZE} MB"
 
 # Backport OpenWrt's fix for the ImageBuilder's ABI-suffix parse
-# (openwrt/openwrt 2781973f, not yet in a tagged 25.12 release). Without it,
-# any package carrying a second apk tag (the 25.12 feeds gained
-# openwrt:section tags on 2026-12-16) breaks `make image` with
-# "openwrt:section (no such package)". The why is in the script. Idempotent,
-# runs on both the cache-hit and cold paths, and a no-op once the pinned
-# release carries the fix.
+# (openwrt/openwrt 2781973f). 25.12.7 is the first tagged release that carries
+# it, so on the pin above this changes nothing and prints "already fixed". It
+# stays because OPENWRT_VERSION can still name an older release, and because it
+# fails closed on a GetABISuffix it does not know. The why is in the script.
+# Idempotent, runs on both the cache-hit and cold paths.
 ./scripts/patch-imagebuilder-abi.sh imagebuilder/Makefile
 
 echo "ImageBuilder ready at $(pwd)/imagebuilder (OpenWrt ${OPENWRT_VERSION}, target ${TARGET})"
