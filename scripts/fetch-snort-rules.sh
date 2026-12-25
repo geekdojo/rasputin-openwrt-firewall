@@ -338,7 +338,17 @@ TARBALL_NAME="snort3-community-rules.tar.gz"
 # never pinned. Re-pinned in the agent-pin PR for the e9717ff1 dev chain
 # (geekdojo-brain#1021's follow-up), so its firewall build passes the
 # freshness gate.
-PINNED_SHA="f53b67ffecc5233c2752804bf744658c34e525debe78c2781a48b42d1d9e3106"
+# -> b50c9d4e1293... (2026-12-24, 4045 active rules; a Talos republish). It
+# went live on snort.org at 2026-12-23 19:57 UTC (the S3 object's
+# Last-Modified). No rule changed: all five files are byte-identical to
+# f53b67ff's, and only the archive's build timestamps differ. Two separate
+# HTTPS downloads and the mirror's copy all hashed the same. The mirror's
+# rasputin-refresh.yml run 51535886325 verified it (two downloads, five-member
+# layout, 4045 active rules, snort-mgr -v check under Snort 3.13.2.0 in
+# firewall 2026.12.0) and published sha256-b50c9d4e1293....
+# Re-pinned with the OpenWrt 25.12.7 bump so the next dev build passes the
+# freshness gate.
+PINNED_SHA="b50c9d4e12939a124e6118bc44faead14b41894fbdd8e73c6b68c55b0a7e89ec"
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 STAGE_DIR="$REPO_ROOT/files/etc/snort"
