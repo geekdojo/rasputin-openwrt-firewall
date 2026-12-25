@@ -1697,5 +1697,25 @@
 #                        libiwinfo, uhttpd, ucode, uclient, ustream, procd
 #                        and ppp revisions, and LuCI 26.324.77056~851d454 to
 #                        26.351.65177~4574ce5.
-2026.12.0
-sha256  1235757cde252a508e22d8b398701def35a668ec14d5cd5db7134c89b2ab9f55  rasputin-agent-2026.12.0-linux-amd64.tar.gz
+#   2026.12.1-dev.251 (2026-12-25): dev pin for the dev chain cut from
+#                        rasputin-control-plane main 209cc5d8 (release run
+#                        51838281412). Agent change against 2026.12.0
+#                        (e30d5664..209cc5d8, agent/ and proto/): the bus dial
+#                        waits up to 15 s for a slow login instead of nats.go's
+#                        2 s (#678); a handler that posts an app's back-channel
+#                        logout to that app's loopback port (#713); sign-in
+#                        apps deployed with the cluster's platform values
+#                        (#681); Caddy's read and write idle timeouts turned
+#                        off in the app proxy's config (#727); golang.org/x/net
+#                        0.63.0 -> 0.64.0 and x/sys 0.50.0 -> 0.51.0 (#685).
+#                        #680 and #695 touch proto/ only. On Node N, which runs
+#                        no apps, the bus dial change is the one that matters.
+#                        sha256 taken verbatim from the release's
+#                        rasputin-agent-2026.12.1-dev.251-linux-amd64.tar.gz.hash
+#                        asset. Rebuild payload since stable 2026.12.0, both
+#                        already on main (#168): the OpenWrt base 25.12.6 ->
+#                        25.12.7, which moves dropbear 2025.89 -> 2026.95, and
+#                        the Snort rules re-pinned f53b67ff -> b50c9d4e (a
+#                        Talos republish, no rule changed).
+2026.12.1-dev.251
+sha256  ebd53c6286731cd536cbd223e917e6840574563a942826519f1235182d92e507  rasputin-agent-2026.12.1-dev.251-linux-amd64.tar.gz
