@@ -23,9 +23,9 @@
 #
 # THE FIX is upstream's, byte for byte: openwrt/openwrt 2781973f on the
 # openwrt-25.12 branch (2026-12-13, cherry-pick of 5f889eaa, PR #21660,
-# "imagebuilder: fix parsing ABI for apk packages"). It is not in any tagged
-# release yet. When 25.12.7+ ships with it, the Makefile already carries the
-# fixed line and this script changes nothing.
+# "imagebuilder: fix parsing ABI for apk packages"). v25.12.7 is the first
+# tagged release with it: its ImageBuilder Makefile already carries the fixed
+# line, and this script changes nothing there.
 #
 # Idempotent. Fails closed: if the Makefile holds neither the known-broken line
 # nor the fixed one, it stops, because an unknown GetABISuffix is not ours to
