@@ -43,7 +43,8 @@
 #      and which trips OpenWrt's blank-root-password dropbear patch. A
 #      non-empty unusable value closes both. Key-only SSH is unaffected:
 #      dropbear's public-key path never reads the password hash (verified on
-#      the shipped OpenWrt 25.12.5 dropbear, geekdojo/geekdojo-brain#468).
+#      the shipped OpenWrt 25.12.5 dropbear, geekdojo/geekdojo-brain#468, and
+#      still so in the source of 25.12.7's dropbear 2026.95).
 #
 #      It only fills an EMPTY field. A real hash delivered by the control
 #      plane (/usr/lib/rasputin/set-root-hash, geekdojo/geekdojo-brain#558)
@@ -51,10 +52,10 @@
 #   4. The console asks for a login — `system.@system[0].ttylogin=1` — once,
 #      and only once, root actually HAS a password (F15, dec 6, and Bryce's
 #      2026-09-19 ruling on geekdojo/geekdojo-brain#587). Stock OpenWrt
-#      leaves ttylogin unset, and /usr/libexec/login.sh then does
+#      ships ttylogin='0', and /usr/libexec/login.sh then does
 #      `exec /bin/login -f root`: the serial port and the BMC serial-over-LAN
 #      session hand out a root shell with no prompt at all. Verified in
-#      OpenWrt v25.12.5's package/base-files, the release this image builds
+#      OpenWrt v25.12.7's package/base-files, the release this image builds
 #      from.
 #
 #      THE GATE IS THE POINT. ttylogin is turned on ONLY when root's shadow
@@ -191,7 +192,7 @@ root_has_password() {
 # password. Returns 0 when it changed something.
 #
 # /usr/libexec/login.sh re-reads this value on EVERY console session (OpenWrt
-# v25.12.5 package/base-files: `[ "$(uci -q get system.@system[0].ttylogin)" =
+# v25.12.7 package/base-files: `[ "$(uci -q get system.@system[0].ttylogin)" =
 # 1 ] || exec /bin/login -f root`, run from inittab's `::askconsole:`), so a
 # commit takes effect on the next session without a reboot.
 harden_console_login() {
