@@ -1717,5 +1717,20 @@
 #                        25.12.7, which moves dropbear 2025.89 -> 2026.95, and
 #                        the Snort rules re-pinned f53b67ff -> b50c9d4e (a
 #                        Talos republish, no rule changed).
-2026.12.1-dev.251
-sha256  ebd53c6286731cd536cbd223e917e6840574563a942826519f1235182d92e507  rasputin-agent-2026.12.1-dev.251-linux-amd64.tar.gz
+#   2026.12.1-dev.252 (2026-12-28): dev pin for the fix build of the 2026.12.1
+#                        dev chain, cut from rasputin-control-plane main 0ebd5924
+#                        (release run 52195539947). Agent change against dev.251
+#                        (209cc5d8..0ebd5924, agent/ and proto/): the app proxy
+#                        follows the node's addresses as they change (#731); the
+#                        agent reports its tailscaled's backend state, so the
+#                        control plane re-enrols a node that needs to sign in
+#                        again (#739); golang.org/x/net 0.64.0 -> 0.65.0 (#733).
+#                        #737 is test-only. On Node N, which runs no apps, the
+#                        backend state report is the one that matters. sha256
+#                        taken verbatim from the release's
+#                        rasputin-agent-2026.12.1-dev.252-linux-amd64.tar.gz.hash
+#                        asset. Rebuild payload: the OpenWrt base (25.12.7) and
+#                        the Snort rules pin (b50c9d4e) are unchanged since
+#                        dev.242; the rolling package feed moves with the build.
+2026.12.1-dev.252
+sha256  75377c81596cdeb42e03d692b99abbbb041ca05c39b5d4d4bd05a5fe8983b7ca  rasputin-agent-2026.12.1-dev.252-linux-amd64.tar.gz
