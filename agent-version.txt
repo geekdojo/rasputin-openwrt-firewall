@@ -1732,5 +1732,20 @@
 #                        asset. Rebuild payload: the OpenWrt base (25.12.7) and
 #                        the Snort rules pin (b50c9d4e) are unchanged since
 #                        dev.242; the rolling package feed moves with the build.
-2026.12.1-dev.252
-sha256  75377c81596cdeb42e03d692b99abbbb041ca05c39b5d4d4bd05a5fe8983b7ca  rasputin-agent-2026.12.1-dev.252-linux-amd64.tar.gz
+#   2026.12.1 (2026-12-28): STABLE 2026.12.1. Re-pinned from the dev.252
+#                        prerelease to the CP STABLE v2026.12.1, tagged on the
+#                        same CP main commit, 0ebd5924 (release run
+#                        52384879190). No agent change against dev.252. Agent
+#                        change against stable 2026.12.0: the dev.251 and
+#                        dev.252 entries above. sha256 taken verbatim from the
+#                        release's
+#                        rasputin-agent-2026.12.1-linux-amd64.tar.gz.hash
+#                        asset. Rebuild payload since stable 2026.12.0, from the
+#                        dev.243 SBOM: the OpenWrt base 25.12.6 -> 25.12.7,
+#                        kernel 6.12.112 -> 6.12.122, base-files 1718 -> 1722,
+#                        dropbear 2025.89-r3 -> 2026.95-r2, snort3 3.13.2.0 ->
+#                        3.13.3.0-r2, tailscale 1.106.4-r2 -> r3 and LuCI
+#                        26.351.65177~4574ce5 -> 26.360.27089~eb5f9cd; and the
+#                        Snort rules re-pinned f53b67ff -> b50c9d4e.
+2026.12.1
+sha256  1f6fe2a4eede7fdf43460a3f83aced9f90b047c4c34840f20e175bd26e707497  rasputin-agent-2026.12.1-linux-amd64.tar.gz
