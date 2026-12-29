@@ -53,10 +53,9 @@ The firewall is deliberately x86-only: a Raspberry Pi can't be this node
   inactive slot, flips the GRUB environment, reboots, and the control plane
   commits on a role-aware health check (nftables ruleset + DNS up) or rolls
   back. RAUC itself isn't used here — it isn't in the OpenWrt feeds — but the
-  bootloader contract is byte-for-byte the compute image's. *Honest gap:*
-  cryptographic signature verification of the OTA rootfs is not wired yet;
-  transport integrity currently comes from SHA verification over the
-  encrypted mesh.
+  bootloader contract is byte-for-byte the compute image's. The agent
+  checks the rootfs's publisher signature against the root CA baked into the
+  image, and refuses the update if the signature is missing or invalid.
 - **IDS: snort3 in tap mode, detection-only.** Snort3 Community Rules are
   hash-pinned and baked at build time (`scripts/fetch-snort-rules.sh`);
   alerts flow through the agent to the control plane UI and log store. Tap
