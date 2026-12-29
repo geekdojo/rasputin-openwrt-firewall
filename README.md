@@ -21,8 +21,9 @@ not hours), and a genimage post-process re-lays it out into an **A/B disk**
 with the same GRUB-boot-counter rollback contract as the compute nodes.
 
 > **Status: beta.** Rasputin is in its commodity-hardware proof phase.
-> Image layout, update artifacts, and provisioning formats change without
-> notice.
+> Starting with 2026.12.1, you can update to newer stable releases without
+> reflashing. Read the release notes before you update: if a release requires
+> installing another one first, they will say so.
 
 Rasputin is a modular, node-based homelab system; the system-level overview
 lives in
