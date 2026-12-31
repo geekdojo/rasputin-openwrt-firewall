@@ -1747,5 +1747,18 @@
 #                        3.13.3.0-r2, tailscale 1.106.4-r2 -> r3 and LuCI
 #                        26.351.65177~4574ce5 -> 26.360.27089~eb5f9cd; and the
 #                        Snort rules re-pinned f53b67ff -> b50c9d4e.
-2026.12.1
-sha256  1f6fe2a4eede7fdf43460a3f83aced9f90b047c4c34840f20e175bd26e707497  rasputin-agent-2026.12.1-linux-amd64.tar.gz
+#   2026.12.2-dev.254 (2026-12-31): the agent half of the compute SSH guard
+#                        (geekdojo/geekdojo-brain#1299, control-plane #753). On
+#                        Node N the agent now reports the firewall's own
+#                        interface addresses, the WAN address included, so the
+#                        cluster roster that computes use to refuse SSH to
+#                        other nodes covers them. Node N itself gets no guard
+#                        and no roster. Also Go 1.27.5 and nats 2.15.4 (control-plane #743). CP main
+#                        809ca10d, release run 52898233419. sha256 taken
+#                        verbatim from the release's
+#                        rasputin-agent-2026.12.2-dev.254-linux-amd64.tar.gz.hash
+#                        asset. Rebuild payload: the Snort rules pin (b50c9d4e)
+#                        still matches upstream on 2026-12-31; the rolling
+#                        package feed moves with the build.
+2026.12.2-dev.254
+sha256  fbcfb127246903007775f012d8ad26ffd627406b733ef9888cb21f032d247037  rasputin-agent-2026.12.2-dev.254-linux-amd64.tar.gz
