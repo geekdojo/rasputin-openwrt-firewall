@@ -1753,8 +1753,9 @@
 #                        interface addresses, the WAN address included, so the
 #                        cluster roster that computes use to refuse SSH to
 #                        other nodes covers them. Node N itself gets no guard
-#                        and no roster. Also Go 1.27.5 and nats 2.15.4 (control-plane #743). CP main
-#                        809ca10d, release run 52898233419. sha256 taken
+#                        and no roster. The agent is built with Go
+#                        1.27.5 (control-plane #743). CP main 809ca10d, release
+#                        run 52898233419. sha256 taken
 #                        verbatim from the release's
 #                        rasputin-agent-2026.12.2-dev.254-linux-amd64.tar.gz.hash
 #                        asset. Rebuild payload: the Snort rules pin (b50c9d4e)
